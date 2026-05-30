@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche Sales Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{margin:0;background:#0d0d0d;color:#fff;font-family:Arial,sans-serif}
+.header{padding:20px;background:#111;border-bottom:1px solid #333}
+.container{padding:20px}
+.filters{display:flex;gap:12px;margin-bottom:20px}
+select{background:#1a1a1a;color:#fff;border:1px solid #444;padding:10px;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#161616;padding:18px;border-radius:12px}
+h1{font-weight:300}
+.chart{background:#161616;padding:15px;border-radius:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Porsche Brasil • Executive Sales Dashboard</h1>
+</div>
+
+<div class="container">
+<div class="filters">
+<select><option>Modelo da Porsche</option></select>
+<select><option>Model Year</option></select>
+<select><option>Pay Method</option></select>
+</div>
+
+<div class="cards">
+<div class="card"><h3>Top Modelos por Cidade</h3><p>Insight interativo</p></div>
+<div class="card"><h3>Ano de Modelo Mais Vendido</h3><p>Análise temporal</p></div>
+<div class="card"><h3>Carros Populares por Cidade</h3><p>Ranking inteligente</p></div>
+</div>
+
+<div class="chart">
+<canvas id="salesChart"></canvas>
+</div>
+</div>
+
+<script>
+new Chart(document.getElementById('salesChart'),{
+type:'bar',
+data:{
+labels:['Boston','Seattle','Austin','Denver','Los Angeles'],
+datasets:[{label:'Vendas',data:[12,19,7,9,15]}]
+}
+});
+</script>
+</body>
+</html>
